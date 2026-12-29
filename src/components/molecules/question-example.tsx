@@ -1,53 +1,50 @@
-import { Icon } from "@/components/atoms/icon";
 import { MotionGroup } from "@/components/atoms/motion-group";
-import { Pill } from "@/components/atoms/pill";
 import { StickyNote } from "@/components/atoms/sticky-note";
 
-const styles = {
-  amber: { tilt: "rotate-2", underline: "decoration-rose-deep" },
-  rose: { tilt: "-rotate-2", underline: "decoration-ink" },
-  mint: { tilt: "rotate-[1.5deg]", underline: "decoration-blue" },
+const sides = {
+  left: {
+    note: "scroll-from-left ml-1 self-start -rotate-2 xl:top-2.5 xl:left-[calc(-5.625rem-min(9.125rem,(100vw-65rem)/2-1rem))] xl:-rotate-3",
+    card: "lg:ml-auto lg:rounded-[2rem] lg:rounded-bl-md",
+  },
+  right: {
+    note: "scroll-from-right mr-1 self-end rotate-2 xl:top-9 xl:right-[calc(-5.625rem-min(10.75rem,(100vw-65rem)/2-1rem))] xl:rotate-3",
+    card: "lg:rounded-[2rem] lg:rounded-br-md",
+  },
 };
 
-export type QuestionExampleProps = {
-  tone: keyof typeof styles;
-  before: string;
-  vague: string;
-  after: string;
+type QuestionExampleProps = {
+  side: keyof typeof sides;
+  tone: "ink" | "cream";
+  rough: string;
   question: string;
   options: string[];
+  className?: string;
 };
 
-export function QuestionExample({ tone, before, vague, after, question, options }: QuestionExampleProps) {
-  const { tilt, underline } = styles[tone];
+export function QuestionExample({ side, tone, rough, question, options, className = "" }: QuestionExampleProps) {
+  const { note, card } = sides[side];
 
   return (
-    <MotionGroup
-      as="li"
-      className="enter-rise flex flex-col items-center gap-5 rounded-panel bg-white p-5 lg:flex-row lg:gap-9 lg:py-6 lg:pr-8 lg:pl-8"
-    >
+    <MotionGroup as="li" className={`relative flex flex-col ${className}`}>
       <StickyNote
         tone={tone}
-        className={`enter-stick w-full px-5 py-6 text-xl lg:min-h-26 lg:flex-[464] lg:px-7 lg:text-[1.4375rem] ${tilt}`}
+        className={`relative z-10 -mb-5 px-4.5 py-3.5 pr-13 text-16 font-semibold lg:font-display lg:text-20 lg:leading-[1.2] xl:absolute xl:z-0 xl:mb-0 xl:px-7 xl:py-8 wide:px-8 wide:text-25 ${note}`}
       >
-        <span>
-          {before}
-          <span className={`underline decoration-wavy decoration-from-font underline-offset-4 ${underline}`}>{vague}</span>
-          {after}
-        </span>
+        {rough}
       </StickyNote>
-      <Icon name="arrow-right" className="enter-pop size-8 shrink-0 rotate-90 [--wait:220ms] text-blue lg:rotate-0" />
-      <div className="enter-pop w-full origin-bottom-left rounded-card rounded-bl-md [--wait:320ms] bg-blue px-5 py-5 lg:min-h-34 lg:flex-[560] lg:px-7">
-        <p className="text-xl font-semibold text-white lg:text-[1.375rem]">{question}</p>
-        <ul className="mt-4 flex flex-wrap gap-3">
+      <div
+        className={`scroll-rise relative rounded-3xl bg-teal px-5 pt-9 pb-6 text-white lg:w-full lg:max-w-160 lg:px-7 lg:pt-6.5 lg:pb-6.5 ${card}`}
+      >
+        <p className="text-16 font-bold lg:px-1 lg:text-25">{question}</p>
+        <ul className="mt-4 flex flex-wrap gap-x-5.5 gap-y-2 text-16 font-semibold lg:mt-4.5 lg:gap-2.5 lg:text-20 lg:text-ink">
           {options.map((option, index) => (
-            <li key={option} className="enter-rise" style={{ ["--wait" as string]: `${480 + index * 80}ms` }}>
-              <Pill
-                tone={index === 0 ? "mint" : "white"}
-                className={`min-h-10.5 px-6 ${index === 0 ? "enter-pick [--wait:1150ms]" : ""}`}
-              >
-                {option}
-              </Pill>
+            <li
+              key={option}
+              className={`lg:flex lg:h-12.5 lg:items-center lg:rounded-full lg:px-5 ${
+                index === 0 ? "enter-pick [--wait:350ms] lg:bg-accent lg:font-bold" : "lg:bg-white"
+              }`}
+            >
+              {option}
             </li>
           ))}
         </ul>

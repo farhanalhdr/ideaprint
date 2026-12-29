@@ -1,15 +1,14 @@
-type SectionHeadingProps = { title: string; intro: string; size: "large" | "medium" };
+type SectionHeadingProps = { title: string; intro?: string; isOnDark?: boolean; className?: string };
 
-const sizes = {
-  large: "text-[clamp(2.25rem,5.2vw,4rem)]",
-  medium: "text-[clamp(2.25rem,4.6vw,3.5rem)]",
-};
-
-export function SectionHeading({ title, intro, size }: SectionHeadingProps) {
+export function SectionHeading({ title, intro, isOnDark = false, className = "" }: SectionHeadingProps) {
   return (
-    <>
-      <h2 className={`font-display leading-tight font-semibold text-balance md:-ml-1 ${sizes[size]}`}>{title}</h2>
-      <p className="mt-3 text-lg text-muted md:text-[1.3125rem]">{intro}</p>
-    </>
+    <div className={className}>
+      <h2 className="font-display text-31 leading-[1.08] font-semibold lg:-ml-1 lg:text-[min(5.3vw,var(--text-76))] lg:tracking-[-0.01em]">
+        {title}
+      </h2>
+      {intro && (
+        <p className={`mt-5.5 text-16 lg:mt-4 lg:text-25 ${isOnDark ? "text-on-dark lg:hidden" : "text-slate"}`}>{intro}</p>
+      )}
+    </div>
   );
 }

@@ -2,16 +2,22 @@ import { SectionHeading } from "@/components/atoms/section-heading";
 import { StepCard } from "@/components/molecules/step-card";
 import type { Messages } from "@/messages/en";
 
-const order = ["idea", "interview", "outline", "draft", "check"] as const;
+const steps = [
+  { name: "idea", tone: "bg-sky-pale" },
+  { name: "interview", tone: "bg-teal text-white" },
+  { name: "outline", tone: "bg-cream" },
+  { name: "draft", tone: "bg-ink text-white" },
+  { name: "check", tone: "bg-sky" },
+] as const;
 
-export function StepsSection({ title, intro, ...steps }: Messages["steps"]) {
+export function StepsSection({ title, ...texts }: Messages["steps"]) {
   return (
-    <section className="bg-white">
-      <div className="shell py-16 lg:py-20">
-        <SectionHeading title={title} intro={intro} size="medium" />
-        <ol className="mt-10 grid gap-4 md:grid-cols-2 xl:mt-12 xl:grid-cols-5 xl:gap-7.5">
-          {order.map((name) => (
-            <StepCard key={name} name={name} {...steps[name]} />
+    <section className="bg-white lg:hidden">
+      <div className="narrow-width py-16">
+        <SectionHeading title={title} />
+        <ol className="mt-8">
+          {steps.map(({ name, tone }) => (
+            <StepCard key={name} className={tone} {...texts[name]} />
           ))}
         </ol>
       </div>

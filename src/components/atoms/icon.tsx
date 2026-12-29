@@ -1,17 +1,10 @@
 import type { StaticImageData } from "next/image";
-import arrowDown from "@/assets/icon/arrow-down.svg";
-import arrowRight from "@/assets/icon/arrow-right.svg";
 import check from "@/assets/icon/check.svg";
 import chevron from "@/assets/icon/chevron.svg";
 
-type IconName = "arrow-down" | "arrow-right" | "check" | "chevron";
+type IconName = "check" | "chevron";
 
-const icons: Record<IconName, StaticImageData> = {
-  "arrow-down": arrowDown,
-  "arrow-right": arrowRight,
-  check,
-  chevron,
-};
+const icons: Record<IconName, StaticImageData> = { check, chevron };
 
 type IconProps = { name: IconName; className?: string };
 
