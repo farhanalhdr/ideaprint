@@ -2,88 +2,106 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { SelectField } from "@/components/atoms/select-field";
-import { findIdeaProblem, type DetailLevel, type Language, type ProductType } from "@/contracts/project";
+import {
+  findIdeaProblem,
+  ideaLength,
+  type DetailLevel,
+  type IdeaProblem,
+  type Language,
+  type ProductType,
+} from "@/contracts/project";
 import type { Messages } from "@/messages/en";
+
+function describe(problem: IdeaProblem, idea: string, texts: Messages["ideaForm"]["problems"]) {
+  const limit = problem.code === "idea_too_short" ? ideaLength.min : ideaLength.max;
+  return texts[problem.code]
+    .replace("{limit}", limit.toLocaleString("en"))
+    .replace("{length}", idea.trim().length.toLocaleString("en"))
+    .replace("{difference}", problem.difference.toLocaleString("en"));
+}
 
 export function IdeaForm(props: Messages["ideaForm"]) {
   const [idea, setIdea] = useState("");
   const [productType, setProductType] = useState<ProductType>("mobile_app");
   const [language, setLanguage] = useState<Language>("en");
   const [detail, setDetail] = useState<DetailLevel>("full");
-  const [notice, setNotice] = useState<{ text: string; isError: boolean } | null>(null);
+  const [checked, setChecked] = useState<"never" | "failed" | "passed">("never");
   const ideaField = useRef<HTMLTextAreaElement>(null);
+
+  const problem = checked === "failed" ? findIdeaProblem(idea) : null;
+  const notice = problem ? describe(problem, idea, props.problems) : checked === "passed" ? props.notConnected : "";
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    const problem = findIdeaProblem(idea);
-    if (problem) {
-      const count = problem.difference.toLocaleString("en");
-      setNotice({ text: props.problems[problem.code].replace("{count}", count), isError: true });
-      ideaField.current?.focus();
-      return;
-    }
-    setNotice({ text: props.notConnected, isError: false });
+    const isRejected = findIdeaProblem(idea) !== null;
+    setChecked(isRejected ? "failed" : "passed");
+    if (isRejected) ideaField.current?.focus();
   }
 
   return (
-    <form
-      noValidate
-      onSubmit={handleSubmit}
-      className="rounded-card bg-white p-4 text-ink lg:rounded-panel lg:p-5 lg:pl-8"
-    >
-      <textarea
-        ref={ideaField}
-        id="idea"
-        name="idea"
-        aria-label={props.ideaLabel}
-        aria-invalid={notice?.isError ?? false}
-        aria-describedby="idea-notice"
-        placeholder={props.placeholder}
-        rows={3}
-        value={idea}
-        onChange={(event) => {
-          setIdea(event.target.value);
-          setNotice(null);
-        }}
-        className="field-sizing-content block max-h-80 min-h-28 w-full scroll-mt-8 resize-none rounded-lg p-2 text-lg leading-normal placeholder:text-muted lg:min-h-26 lg:p-0 lg:pt-2.5 lg:pr-3 lg:text-[1.3125rem]"
-      />
-      <p
-        id="idea-notice"
-        role="status"
-        className={`px-2 text-base font-semibold not-empty:mt-3 lg:px-0 ${notice?.isError ? "text-rose-deep" : "text-blue-deep"}`}
-      >
-        {notice?.text}
-      </p>
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <div className="flex flex-wrap gap-1.5 lg:-ml-2 lg:gap-2">
-          <SelectField
-            name="productType"
-            label={props.productTypeLabel}
-            value={productType}
-            options={props.productTypes}
-            onChange={setProductType}
-          />
-          <SelectField
-            name="language"
-            label={props.languageLabel}
-            value={language}
-            options={props.languages}
-            onChange={setLanguage}
-          />
-          <SelectField
-            name="detail"
-            label={props.detailLabel}
-            value={detail}
-            options={props.detailLevels}
-            onChange={setDetail}
-          />
+    <form noValidate onSubmit={handleSubmit}>
+      <div className="focus-on-light rounded-[1.75rem] bg-white p-3 text-ink lg:p-6">
+        <textarea
+          ref={ideaField}
+          id="idea"
+          name="idea"
+          aria-label={props.ideaLabel}
+          aria-invalid={problem !== null}
+          aria-describedby="idea-notice"
+          placeholder={props.placeholder}
+          rows={3}
+          value={idea}
+          onChange={(event) => {
+            setIdea(event.target.value);
+            if (checked === "passed") setChecked("never");
+          }}
+          className="field-sizing-content block max-h-80 min-h-29.5 w-full scroll-mt-32 resize-none rounded-2xl p-3 text-20 leading-normal placeholder:text-slate lg:min-h-24.5 lg:p-0 lg:px-2 lg:pt-0.5 lg:text-25 lg:leading-[1.35]"
+        />
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3.5">
+          <div className="flex flex-wrap gap-1.5 lg:gap-2">
+            <SelectField
+              name="productType"
+              label={props.productTypeLabel}
+              value={productType}
+              options={props.productTypes}
+              onChange={setProductType}
+            />
+            <SelectField
+              name="language"
+              label={props.languageLabel}
+              value={language}
+              options={props.languages}
+              onChange={setLanguage}
+            />
+            <SelectField
+              name="detail"
+              label={props.detailLabel}
+              value={detail}
+              options={props.detailLevels}
+              onChange={setDetail}
+            />
+          </div>
+          <button
+            type="submit"
+            aria-disabled={problem !== null}
+            className={`h-14 w-full rounded-full px-8 text-20 font-bold lg:h-16 lg:w-auto ${
+              problem ? "cursor-default bg-line text-slate" : "pressable bg-accent"
+            }`}
+          >
+            {props.submit}
+          </button>
         </div>
-        <button
-          type="submit"
-          className="h-14 w-full cursor-pointer rounded-card bg-blue px-8 text-lg font-bold text-white transition-colors hover:bg-blue-deep sm:w-auto"
-        >
-          {props.submit}
-        </button>
+      </div>
+      <div
+        className={`mt-3.5 min-h-6 items-start gap-3 px-3 text-on-dark lg:flex ${notice ? "flex text-white" : "hidden"}`}
+      >
+        <span
+          aria-hidden="true"
+          className={`mt-1.5 size-3 shrink-0 rounded-full ${problem ? "bg-accent" : "bg-sky"}`}
+        />
+        <p id="idea-notice" role="status" className={notice ? "lg:text-20" : ""}>
+          {notice || props.footnote}
+        </p>
       </div>
     </form>
   );

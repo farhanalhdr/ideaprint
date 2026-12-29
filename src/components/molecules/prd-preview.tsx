@@ -1,37 +1,46 @@
 import { Icon } from "@/components/atoms/icon";
+import type { Messages } from "@/messages/en";
 
-type PrdPreviewProps = {
-  title: string;
-  problemLabel: string;
-  problem: string;
-  storiesLabel: string;
-  stories: string[];
-  className?: string;
-};
-
-export function PrdPreview({ title, problemLabel, problem, storiesLabel, stories, className = "" }: PrdPreviewProps) {
+function Stories({ stories, className }: { stories: string[]; className: string }) {
   return (
-    <figure aria-label={title} className={`rounded-card bg-white p-8 text-[1.0625rem] text-ink ${className}`}>
-      <p className="font-display text-[1.625rem] leading-tight font-semibold">{title}</p>
-      <p className="mt-6 font-bold text-blue">{problemLabel}</p>
-      <p className="mt-1 leading-normal">{problem}</p>
-      <p className="mt-6 font-bold text-blue">{storiesLabel}</p>
-      <ul className="mt-1 leading-[1.9]">
-        {stories.map((story, index) => (
-          <li
-            key={story}
-            className="flex items-center gap-2"
-            style={{ ["--wait" as string]: `${350 + index * 140}ms` }}
-          >
-            <Icon name="check" className="enter-draw size-3.5 shrink-0" />
-            {story}
-          </li>
-        ))}
-      </ul>
-      <div aria-hidden="true" className="mt-6 space-y-3">
-        <div className="enter-bar h-3 rounded-full bg-line [--wait:800ms]" />
-        <div className="enter-bar h-3 w-3/4 rounded-full bg-line [--wait:900ms]" />
-        <div className="enter-bar h-3 w-1/2 rounded-full bg-mint [--wait:1000ms]" />
+    <ul className={`text-20 ${className}`}>
+      {stories.map((story) => (
+        <li key={story} className="flex items-center gap-2.5">
+          <Icon name="check" className="size-3.5 shrink-0" />
+          {story}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function PrdPreview({
+  title,
+  problemLabel,
+  problem,
+  usersLabel,
+  users,
+  storiesLabel,
+  stories,
+  shortStories,
+}: Messages["hero"]["preview"]) {
+  return (
+    <figure aria-label={title} className="mt-11 lg:mt-8">
+      <p className="text-20 font-bold text-teal lg:font-display lg:text-39 lg:leading-[1.2] lg:font-semibold lg:text-ink">
+        {title}
+      </p>
+      <Stories stories={shortStories} className="mt-2 leading-[1.7] lg:hidden" />
+      <div className="mt-7 hidden grid-cols-[1fr_1fr] gap-12 text-20 lg:grid xl:grid-cols-[23.75rem_1fr] xl:gap-15">
+        <div>
+          <p className="font-bold text-teal">{problemLabel}</p>
+          <p className="mt-0.5 leading-[1.45]">{problem}</p>
+          <p className="mt-11.5 font-bold text-teal">{usersLabel}</p>
+          <p className="mt-0.5">{users}</p>
+        </div>
+        <div>
+          <p className="font-bold text-teal">{storiesLabel}</p>
+          <Stories stories={stories} className="leading-[2.1]" />
+        </div>
       </div>
     </figure>
   );

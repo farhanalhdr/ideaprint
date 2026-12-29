@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 
-export const noteTones = { amber: "bg-amber", rose: "bg-rose", mint: "bg-mint" };
+const tones = {
+  ink: "bg-sky text-ink lg:bg-ink lg:text-white",
+  cream: "bg-cream text-ink",
+};
 
-type StickyNoteProps = { tone: keyof typeof noteTones; className?: string; children: ReactNode };
+type StickyNoteProps = { tone: keyof typeof tones; className?: string; children: ReactNode };
 
 export function StickyNote({ tone, className = "", children }: StickyNoteProps) {
-  return (
-    <p className={`flex items-center rounded-note font-semibold text-ink ${noteTones[tone]} ${className}`}>{children}</p>
-  );
+  return <p className={`rounded-[0.875rem] lg:rounded-[1.25rem] ${tones[tone]} ${className}`}>{children}</p>;
 }

@@ -16,7 +16,7 @@ export function SelectField<Value extends string>({ name, label, value, options,
         aria-label={label}
         value={value}
         onChange={(event) => onChange(event.target.value as Value)}
-        className="select-menu peer field-sizing-content h-10 cursor-pointer rounded-pill bg-paper pr-6.5 pl-2.5 text-sm font-semibold transition-colors hover:bg-blue-tint open:bg-blue-tint lg:pr-9 lg:pl-4 lg:text-base"
+        className="select-menu peer field-sizing-content h-11 cursor-pointer rounded-full bg-mist pr-7 pl-3 text-16 font-semibold transition-colors hover:bg-sky-pale open:bg-sky-pale lg:h-12 lg:pr-10 lg:pl-5.5"
       >
         {(Object.entries(options) as [Value, string][]).map(([key, text]) => (
           <option key={key} value={key}>
@@ -26,7 +26,7 @@ export function SelectField<Value extends string>({ name, label, value, options,
       </select>
       <Icon
         name="chevron"
-        className="pointer-events-none absolute right-2 size-3.5 text-muted peer-open:rotate-180 lg:right-3.5 lg:size-4"
+        className="pointer-events-none absolute right-2.5 size-3.5 peer-open:rotate-180 lg:right-5 lg:size-4"
       />
     </span>
   );

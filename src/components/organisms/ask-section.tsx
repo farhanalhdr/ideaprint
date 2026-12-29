@@ -1,19 +1,25 @@
+import { Paper } from "@/components/atoms/paper";
 import { SectionHeading } from "@/components/atoms/section-heading";
 import { QuestionExample } from "@/components/molecules/question-example";
 import type { Messages } from "@/messages/en";
 
-const tones = ["amber", "rose", "mint"] as const;
-
-export function AskSection({ title, intro, examples, footnote }: Messages["ask"]) {
+export function AskSection({ title, intro, examples }: Messages["ask"]) {
   return (
-    <section id="how-it-works" className="shell -scroll-mt-10 py-16 lg:-scroll-mt-20 lg:pt-24 lg:pb-11">
-      <SectionHeading title={title} intro={intro} size="large" />
-      <ul className="mt-10 space-y-6">
-        {examples.map((example, index) => (
-          <QuestionExample key={example.question} tone={tones[index % tones.length]} {...example} />
-        ))}
-      </ul>
-      <p className="mt-8 text-lg text-muted">{footnote}</p>
+    <section id="how-it-works" className="scroll-mt-10 lg:scroll-mt-16 bg-mist [--band:var(--color-sky)] lg:bg-sky">
+      <Paper className="narrow-width py-16 lg:py-14.5">
+        <SectionHeading title={title} intro={intro} />
+        <ul className="mt-4 space-y-6 lg:mt-8.5 lg:space-y-5.5">
+          {examples.map((example, index) => (
+            <QuestionExample
+              key={example.question}
+              side={index % 2 === 0 ? "left" : "right"}
+              tone={index === 0 ? "ink" : "cream"}
+              className={index > 1 ? "max-lg:hidden" : ""}
+              {...example}
+            />
+          ))}
+        </ul>
+      </Paper>
     </section>
   );
 }

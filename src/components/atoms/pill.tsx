@@ -1,16 +1,16 @@
 import type { ReactNode } from "react";
 
 const tones = {
-  mint: "bg-mint text-ink",
-  white: "bg-white text-ink",
-  amber: "bg-amber text-ink",
-  dark: "bg-ink-raised text-white",
+  sky: "bg-sky",
+  mist: "bg-mist",
 };
 
-type PillProps = { tone: keyof typeof tones; className?: string; children: ReactNode };
+type PillProps = { tone: keyof typeof tones; children: ReactNode };
 
-export function Pill({ tone, className = "", children }: PillProps) {
+export function Pill({ tone, children }: PillProps) {
   return (
-    <span className={`inline-flex items-center rounded-pill font-semibold ${tones[tone]} ${className}`}>{children}</span>
+    <span className={`inline-flex h-15 items-center rounded-full px-8 text-20 font-bold text-ink ${tones[tone]}`}>
+      {children}
+    </span>
   );
 }

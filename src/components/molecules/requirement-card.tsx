@@ -1,41 +1,33 @@
-import { Pill } from "@/components/atoms/pill";
+import type { Messages } from "@/messages/en";
 
-type Criterion = { label: string; text: string };
+const untilPositions = ["22%", "28%", "34%"];
 
-type RequirementCardProps = {
-  code: string;
-  priority: string;
-  text: string;
-  given: Criterion;
-  when: Criterion;
-  then: Criterion;
-};
-
-export function RequirementCard({ code, priority, text, given, when, then }: RequirementCardProps) {
-  const criteria = [
-    { ...given, row: "bg-paper", accent: "text-blue" },
-    { ...when, row: "bg-paper", accent: "text-blue" },
-    { ...then, row: "bg-mint-tint", accent: "text-mint-deep" },
-  ];
+export function RequirementCard({ code, text, given, when, then }: Messages["handoff"]["requirement"]) {
+  const criteria = [given, when, then];
 
   return (
-    <div className="enter-rise relative rounded-[2.25rem] bg-white p-5 pb-12 text-ink sm:p-8 sm:pb-13">
-      <div className="flex flex-wrap items-center justify-between gap-3 sm:px-2 sm:pt-1">
-        <p className="font-display text-3xl font-semibold text-blue sm:text-4xl">{code}</p>
-        <Pill tone="amber" className="min-h-10 px-6 text-[0.9375rem] font-bold!">
-          {priority}
-        </Pill>
+    <div className="rounded-[1.625rem] bg-white p-5.5 pb-8 lg:grid lg:grid-cols-[1fr_minmax(0,37.5rem)] lg:gap-x-10 lg:rounded-[2.5rem] lg:bg-ink lg:p-10 lg:text-white">
+      <div className="lg:py-3 xl:pl-17.5">
+        <p className="font-display text-25 leading-[1.2] font-semibold text-teal lg:text-49 lg:text-sky">{code}</p>
+        <p className="mt-3 text-20 leading-[1.4] font-semibold lg:mt-6 lg:max-w-117.5 lg:text-25 lg:leading-[1.35] xl:text-31">
+          {text}
+        </p>
       </div>
-      <p className="mt-6 text-xl leading-[1.4] font-semibold sm:px-2 sm:text-2xl">{text}</p>
-      <dl className="mt-8 space-y-3 text-[1.0625rem]">
-        {criteria.map(({ label, text: detail, row, accent }, index) => (
+      <dl className="mt-4 space-y-4 lg:mt-0 lg:space-y-2.5">
+        {criteria.map(({ label, text: detail }, index) => (
           <div
             key={label}
-            style={{ ["--wait" as string]: `${350 + index * 130}ms` }}
-            className={`enter-rise flex gap-4 rounded-[1.25rem] px-5 py-6 sm:gap-0 sm:px-6 sm:py-7 ${row}`}
+            style={{ ["--until" as string]: untilPositions[index] }}
+            className="scroll-rise flex text-16 leading-[1.875] lg:min-h-21 lg:items-center lg:rounded-3xl lg:bg-surface lg:px-7 lg:py-4 lg:text-20 lg:leading-normal lg:last:min-h-33 lg:last:bg-sky lg:last:font-semibold lg:last:text-ink"
           >
-            <dt className={`w-12 shrink-0 font-bold sm:w-20 ${accent}`}>{label}</dt>
-            <dd className="leading-normal text-balance">{detail}</dd>
+            <dt
+              className={`w-15.5 shrink-0 font-bold text-teal lg:w-22.5 ${
+                index === criteria.length - 1 ? "lg:text-ink" : "lg:text-sky"
+              }`}
+            >
+              {label}
+            </dt>
+            <dd>{detail}</dd>
           </div>
         ))}
       </dl>
