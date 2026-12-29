@@ -11,6 +11,7 @@
   --color-deep: #05151f;
   --color-ink: #081f2c;
   --color-surface: #143041;
+  --color-surface-dark: #0e2836;
   --color-surface-line: #3a5666;
   --color-teal: #115269;
   --color-teal-dark: #0c3d50;
@@ -253,6 +254,22 @@
   }
 }
 
+@keyframes enter-extend {
+  from {
+    clip-path: inset(0 calc(50% + 0.625rem) 0 0 round 1.75rem);
+  }
+
+  to {
+    clip-path: inset(0 round 1.75rem);
+  }
+}
+
+@keyframes enter-sheet {
+  from {
+    translate: 0 100%;
+  }
+}
+
 @keyframes scroll-from-left {
   from {
     opacity: 0;
@@ -351,6 +368,27 @@
 
       @media (width < 64rem) {
         animation-name: none;
+      }
+    }
+
+    .enter-question {
+      --rise: 1rem;
+
+      animation: enter-rise 260ms var(--ease-soft) backwards;
+      transition: opacity 120ms ease-out;
+    }
+
+    .enter-question[data-leaving] {
+      opacity: 0;
+    }
+
+    .enter-sheet {
+      animation: enter-sheet 260ms var(--ease-soft) backwards;
+    }
+
+    .enter-extend {
+      @media (width >= 64rem) {
+        animation: enter-extend 320ms var(--ease-soft);
       }
     }
 
