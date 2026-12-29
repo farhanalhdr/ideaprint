@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+dist
+*.log
+*.tsbuildinfo
+next-env.d.ts
+
+.env*
+!.env.example
+.DS_Store
+
+/CLAUDE.md
+/ARCHITECTURE.md
+/PRD.md
+/.claude/
